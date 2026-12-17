@@ -180,7 +180,7 @@ export const AdminSignInModal: React.FC<AdminSignInModalProps> = ({
                 setEmail(e.target.value);
                 if (error) setError('');
               }}
-              placeholder="nomanbinhasan.work@gmail.com"
+              "Enter email address"="nomanbinhasan.work@gmail.com"
               className="w-full h-10 px-3 text-sm bg-white border border-[#E2D9D2] rounded-lg focus:outline-none focus:border-[#189AB4]"
             />
           </div>
