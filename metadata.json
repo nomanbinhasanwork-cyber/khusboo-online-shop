@@ -1,0 +1,6 @@
+{
+  "name": "KHUSBOO ONLINE SHOP",
+  "description": "Quality never goes out of fashion — Curated boutique storefront for clothing, winter wear, skin care, and useful gadgets across Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
