@@ -20,6 +20,7 @@ export interface ProductColor {
   hex: string;
   price?: number;
   compareAtPrice?: number;
+  imageUrl?: string;
 }
 
 export type ProductVisualType =
