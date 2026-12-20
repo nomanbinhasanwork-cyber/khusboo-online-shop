@@ -42,10 +42,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           className="w-full h-full block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#189AB4] cursor-pointer"
           aria-label={`View details for ${product.name}`}
         >
-          <ProductVisual
+         <ProductVisual
             type={product.visualType}
             colorHex={selectedColor?.hex || '#D8C7B4'}
-            imageUrl={product.imageUrl}
+            imageUrl={selectedColor?.imageUrl || product.imageUrl}
             alt={product.name}
             className="group-hover:scale-[1.03] transition-transform duration-300"
           />
