@@ -110,11 +110,11 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left: Large Product Image Gallery / Preview */}
         <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
-          <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E2D9D2] bg-[#F3EFEA] shadow-sm">
+         <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E2D9D2] bg-[#F3EFEA] shadow-sm">
             <ProductVisual
               type={product.visualType}
               colorHex={selectedColor?.hex || '#D8C7B4'}
-              imageUrl={product.imageUrl}
+              imageUrl={selectedColor?.imageUrl || product.imageUrl}
               alt={`${product.name} — ${selectedColor?.name || ''}`}
             />
           </div>
@@ -133,11 +133,11 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({
                       : 'border-[#E7DFD9] hover:border-[#D2998C]'
                   }`}
                 >
-                  <div className="aspect-[4/3] w-full bg-[#F3EFEA]">
+               <div className="aspect-[4/3] w-full bg-[#F3EFEA]">
                     <ProductVisual
                       type={product.visualType}
                       colorHex={color.hex}
-                      imageUrl={product.imageUrl}
+                      imageUrl={color.imageUrl || product.imageUrl}
                       alt={color.name}
                     />
                   </div>
