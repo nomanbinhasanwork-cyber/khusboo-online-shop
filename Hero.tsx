@@ -6,7 +6,7 @@ import {
   FilterCategory,
   LanguageMode,
 } from './shopTypes';
-
+import heroBanner from './banner.jpg';
 interface HeroProps {
   categories: CategoryItem[];
   deliverySettings: DeliverySettings;
@@ -35,13 +35,17 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section id="top" className="border-b border-[#E7DFD9] bg-[#FAF7F5]">
-      {/* Full-Width Edge-to-Edge Blurred Hero Banner */}
+    {/* Full-Width Edge-to-Edge Hero Banner */}
       <div className="relative w-full overflow-hidden">
         <img
-          src="/assets/aistudio/remove-all-text-upscale-to-4k_b0c60568.webp"
+          src={heroBanner}
           alt="KHUSBOO ONLINE SHOP boutique collection backdrop"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center blur-[1px] scale-[1.01]"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#FAF7F5]/95 via-[#FAF7F5]/75 to-transparent"
         />
 
         <div
