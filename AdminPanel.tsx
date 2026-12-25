@@ -2190,7 +2190,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="w-full h-9 px-2.5 text-xs border border-[#E2D9D2] rounded-md tabular-nums"
                         />
                       </div>
-                      <div className="sm:col-span-1 flex justify-end">
+                 <div className="sm:col-span-1 flex justify-end">
                         <button
                           type="button"
                           onClick={() => handleRemoveColorRow(idx)}
@@ -2201,8 +2201,37 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
+
+                      <div className="sm:col-span-12 flex flex-wrap items-center gap-2 pt-2 mt-1 border-t border-[#EFE8E1]">
+                        <label className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2D9D2] bg-[#FAF7F5] text-[11px] font-semibold text-[#1C1C1C] hover:border-[#189AB4] cursor-pointer shrink-0">
+                          <Upload className="w-3.5 h-3.5 text-[#189AB4]" />
+                          <span>Upload Color Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => handleColorImageUpload(idx, e)}
+                            className="hidden"
+                          />
+                        </label>
+                        <input
+                          type="text"
+                          value={color.imageUrl || ''}
+                          onChange={(e) =>
+                            handleUpdateColorRow(idx, { imageUrl: e.target.value })
+                          }
+                          placeholder="Or paste image URL for this color..."
+                          className="flex-1 min-w-[180px] h-8 px-2.5 text-xs border border-[#E2D9D2] rounded-md"
+                        />
+                        {color.imageUrl && (
+                          <img
+                            src={color.imageUrl}
+                            alt={color.name}
+                            className="w-8 h-8 rounded object-cover border border-[#E2D9D2] shrink-0"
+                          />
+                        )}
+                      </div>
                     </div>
-                  ))}
+                  ))}   
                 </div>
               </div>
 
