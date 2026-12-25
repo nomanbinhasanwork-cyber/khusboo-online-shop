@@ -467,11 +467,41 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     reader.readAsDataURL(file);
   };
 
-  const handleAddColorRow = () => {
+ const handleAddColorRow = () => {
     setPColors((prev) => [
       ...prev,
-      { name: 'New Color', nameBn: 'নতুন রঙ', hex: '#189AB4' },
+      { name: 'New Color', nameBn: 'নতুন রঙ', hex: '#189AB4', imageUrl: '' },
     ]);
+  };
+
+  const handleColorImageUpload = (
+    index: number,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 720;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          handleUpdateColorRow(index, {
+            imageUrl: canvas.toDataURL('image/jpeg', 0.82),
+          });
+        }
+      };
+      if (typeof reader.result === 'string') {
+        img.src = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleUpdateColorRow = (index: number, patch: Partial<ProductColor>) => {
@@ -512,7 +542,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const cleanedColors: ProductColor[] = pColors.map((c) => ({
+  const cleanedColors: ProductColor[] = pColors.map((c) => ({
       name: c.name.trim(),
       nameBn: c.nameBn.trim() || c.name.trim(),
       hex: c.hex || '#D8C7B4',
@@ -522,6 +552,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       c.compareAtPrice > 0
         ? { compareAtPrice: c.compareAtPrice }
         : {}),
+      ...(c.imageUrl && c.imageUrl.trim() ? { imageUrl: c.imageUrl.trim() } : {}),
     }));
 
     const payload: Product = {
