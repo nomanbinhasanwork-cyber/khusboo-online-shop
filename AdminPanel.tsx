@@ -271,9 +271,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [pPrice, setPPrice] = useState('1250');
   const [pComparePrice, setPComparePrice] = useState('1500');
   const [pSizesText, setPSizesText] = useState('S, M, L, XL');
-  const [pVisualType, setPVisualType] = useState<ProductVisualType>('overshirt');
+ const [pVisualType, setPVisualType] = useState<ProductVisualType>('overshirt');
   const [pColors, setPColors] = useState<ProductColor[]>([
-    { name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4' },
+    { name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4', imageUrl: '' },
   ]);
   const [productFormError, setProductFormError] = useState('');
   const [productNotice, setProductNotice] = useState('');
@@ -412,9 +412,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setPImageUrl('');
     setPPrice('1450');
     setPComparePrice('1750');
-    setPSizesText('S, M, L, XL');
+   setPSizesText('S, M, L, XL');
     setPVisualType('overshirt');
-    setPColors([{ name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4' }]);
+    setPColors([{ name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4', imageUrl: '' }]);
     setProductFormError('');
     setShowProductForm(true);
   };
