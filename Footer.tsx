@@ -6,7 +6,7 @@ import {
   FilterCategory,
   LanguageMode,
 } from './shopTypes';
-
+import shopLogo from './logo.png';
 interface FooterProps {
   categories: CategoryItem[];
   deliverySettings: DeliverySettings;
@@ -48,10 +48,9 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/assets/aistudio/logo_39b3a426.jpg"
+             <img
+                src={shopLogo}
                 alt="KHUSBOO ONLINE SHOP logo"
-                referrerPolicy="no-referrer"
                 className="w-11 h-11 rounded-full object-cover border border-[#D2998C]"
               />
               <div>
