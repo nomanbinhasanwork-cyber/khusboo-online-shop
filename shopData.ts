@@ -12,14 +12,54 @@ export const DEFAULT_CATEGORIES: CategoryItem[] = [
     "nameBn": "পোশাক"
   },
   {
+    "id": "cat-womens-fashion",
+    "name": "Women's Fashion",
+    "nameBn": "মেয়েদের ফ্যাশন"
+  },
+  {
+    "id": "cat-saree-kamiz",
+    "name": "Saree & Salwar Kamiz",
+    "nameBn": "শাড়ি ও সালোয়ার কামিজ"
+  },
+  {
+    "id": "cat-mens-fashion",
+    "name": "Men's Fashion",
+    "nameBn": "ছেলেদের ফ্যাশন"
+  },
+  {
     "id": "cat-winter-wear",
     "name": "Winter Wear",
     "nameBn": "শীতের পোশাক"
   },
   {
+    "id": "cat-kids-baby",
+    "name": "Kids & Baby",
+    "nameBn": "বাচ্চাদের পোশাক ও সামগ্রী"
+  },
+  {
     "id": "cat-skin-care",
     "name": "Skin Care",
     "nameBn": "স্কিন কেয়ার"
+  },
+  {
+    "id": "cat-health-beauty",
+    "name": "Health & Beauty",
+    "nameBn": "হেলথ ও বিউটি"
+  },
+  {
+    "id": "cat-perfumes",
+    "name": "Perfumes & Fragrance",
+    "nameBn": "পারফিউম ও আতর"
+  },
+  {
+    "id": "cat-bags-accessories",
+    "name": "Bags & Accessories",
+    "nameBn": "ব্যাগ ও এক্সেসরিজ"
+  },
+  {
+    "id": "cat-footwear",
+    "name": "Footwear",
+    "nameBn": "জুতা ও স্যান্ডেল"
   },
   {
     "id": "cat-useful-gadgets",
@@ -30,9 +70,13 @@ export const DEFAULT_CATEGORIES: CategoryItem[] = [
     "id": "cat-1797479535213",
     "name": "Home decor",
     "nameBn": "গৃহসজ্জা"
+  },
+  {
+    "id": "cat-kitchen-dining",
+    "name": "Kitchen & Dining",
+    "nameBn": "কিচেন ও ডাইনিং"
   }
 ];
-
 export const DEFAULT_PAYMENT_METHODS: PaymentMethodConfig[] = [
   {
     "id": "pm-bkash",
