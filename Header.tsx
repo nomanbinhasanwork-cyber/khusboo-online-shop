@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, ShoppingBag, X } from 'lucide-react';
 import { CategoryItem, FilterCategory, LanguageMode } from './shopTypes';
+import shopLogo from './logo.png';
 
 interface HeaderProps {
   categories: CategoryItem[];
@@ -50,10 +51,9 @@ export const Header: React.FC<HeaderProps> = ({
           }}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#189AB4] rounded-lg cursor-pointer"
         >
-          <img
-            src="/assets/aistudio/logo_39b3a426.jpg"
+         <img
+            src={shopLogo}
             alt="KHUSBOO ONLINE SHOP logo"
-            referrerPolicy="no-referrer"
             className="w-9 h-9 rounded-full object-cover border border-[#D2998C]/60 shrink-0"
           />
           <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#1C1C1C] whitespace-nowrap shrink-0">
