@@ -48,12 +48,11 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-             <img
+           <img
                 src={shopLogo}
                 alt="KHUSBOO ONLINE SHOP logo"
                 className="w-11 h-11 rounded-full object-cover border border-[#D2998C]"
               />
-              <div>
                 <p className="font-display text-lg font-bold tracking-tight text-white">
                   KHUSBOO ONLINE SHOP
                 </p>
