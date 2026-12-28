@@ -60,6 +60,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </p>
                 <p className="text-xs italic text-[#D2998C]">“Quality never goes out of fashion”</p>
               </div>
+            </div>
 
             <p className="text-sm text-[#CFC7C1] leading-relaxed max-w-md">
               {lang === 'bn'
@@ -67,6 +68,7 @@ export const Footer: React.FC<FooterProps> = ({
                 : 'Your trusted Bangladeshi boutique for everyday clothing, cozy winter essentials, gentle skincare, and thoughtfully chosen lifestyle gadgets.'}
             </p>
           </div>
+
           <div className="md:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#D2998C] mb-3.5">
               {lang === 'bn' ? 'ক্যাটাগরি' : 'Collections'}
@@ -93,6 +95,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               ))}
             </ul>
+          </div>
 
           <div className="md:col-span-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#D2998C] mb-3.5">
@@ -132,8 +135,11 @@ export const Footer: React.FC<FooterProps> = ({
                   </p>
                 </div>
               </a>
+            </div>
+          </div>
+        </div>
 
-       <div className="mt-10 pt-6 border-t border-[#2E2C2B] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E958F]">
+        <div className="mt-10 pt-6 border-t border-[#2E2C2B] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E958F]">
           <p>© {new Date().getFullYear()} KHUSBOO ONLINE SHOP. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -156,3 +162,8 @@ export const Footer: React.FC<FooterProps> = ({
               )}
             </button>
           </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
