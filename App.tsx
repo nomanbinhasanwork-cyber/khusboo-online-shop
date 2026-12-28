@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpDown, SearchX } from 'lucide-react';
 import { AdminPanel, AdminSignInModal, ALLOWED_ADMIN_EMAIL } from './AdminPanel';
 import { CartDrawer } from './CartDrawer';
@@ -27,6 +27,9 @@ import {
   SortOption,
 } from './shopTypes';
 
+const SUPABASE_URL = 'https://wntlmwkzouquhokjzxuy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_DLVgXsfQ_FjgxNgd4BcAzA_Sky00WhG';
+
 const CART_STORAGE_KEY = 'khusboo_online_shop_cart_v2';
 const CATEGORIES_STORAGE_KEY = 'khusboo_online_shop_categories_v1';
 const PRODUCTS_STORAGE_KEY = 'khusboo_online_shop_products_v1';
@@ -34,6 +37,49 @@ const PAYMENT_METHODS_STORAGE_KEY = 'khusboo_online_shop_payment_methods_v1';
 const DELIVERY_SETTINGS_STORAGE_KEY = 'khusboo_online_shop_delivery_settings_v1';
 const ORDERS_STORAGE_KEY = 'khusboo_online_shop_orders_v1';
 const ADMIN_SESSION_KEY = 'khusboo_online_shop_admin_email_v1';
+
+async function fetchCloudState(): Promise<Record<string, unknown>> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/store_state?select=key,value`, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+    });
+    if (!res.ok) return {};
+    const rows = (await res.json()) as Array<{ key: string; value: unknown }>;
+    const map: Record<string, unknown> = {};
+    for (const row of rows) {
+      map[row.key] = row.value;
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}
+
+async function saveCloudKey(key: string, value: unknown): Promise<void> {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/store_state?on_conflict=key`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify([
+        {
+          key,
+          value,
+          updated_at: new Date().toISOString(),
+        },
+      ]),
+    });
+  } catch {
+    // Ignore transient network errors
+  }
+}
 
 export default function App() {
   const [categories, setCategories] = useState<CategoryItem[]>(() => {
@@ -87,6 +133,39 @@ export default function App() {
     }
   });
 
+  const isCloudHydrated = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchCloudState().then((cloud) => {
+      if (!active) return;
+      if (Array.isArray(cloud.categories) && cloud.categories.length > 0) {
+        setCategories(cloud.categories as CategoryItem[]);
+      }
+      if (Array.isArray(cloud.products) && cloud.products.length > 0) {
+        setProducts(cloud.products as Product[]);
+      }
+      if (Array.isArray(cloud.payment_methods) && cloud.payment_methods.length > 0) {
+        setPaymentMethods(cloud.payment_methods as PaymentMethodConfig[]);
+      }
+      if (
+        cloud.delivery_settings &&
+        typeof cloud.delivery_settings === 'object' &&
+        Array.isArray((cloud.delivery_settings as DeliverySettings).zones) &&
+        (cloud.delivery_settings as DeliverySettings).zones.length > 0
+      ) {
+        setDeliverySettings(cloud.delivery_settings as DeliverySettings);
+      }
+      if (Array.isArray(cloud.orders)) {
+        setOrders(cloud.orders as OrderRecord[]);
+      }
+      isCloudHydrated.current = true;
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
@@ -138,6 +217,9 @@ export default function App() {
     } catch {
       // Ignore storage quota errors
     }
+    if (isCloudHydrated.current) {
+      saveCloudKey('categories', categories);
+    }
   }, [categories]);
 
   useEffect(() => {
@@ -145,6 +227,9 @@ export default function App() {
       window.localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
     } catch {
       // Ignore storage quota errors
+    }
+    if (isCloudHydrated.current) {
+      saveCloudKey('products', products);
     }
   }, [products]);
 
@@ -157,6 +242,9 @@ export default function App() {
     } catch {
       // Ignore storage quota errors
     }
+    if (isCloudHydrated.current) {
+      saveCloudKey('payment_methods', paymentMethods);
+    }
   }, [paymentMethods]);
 
   useEffect(() => {
@@ -168,6 +256,9 @@ export default function App() {
     } catch {
       // Ignore storage quota errors
     }
+    if (isCloudHydrated.current) {
+      saveCloudKey('delivery_settings', deliverySettings);
+    }
     if (!deliverySettings.zones.some((z) => z.id === selectedZoneId)) {
       setSelectedZoneId(deliverySettings.zones[0]?.id || '');
     }
@@ -178,6 +269,9 @@ export default function App() {
       window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
     } catch {
       // Ignore storage quota errors
+    }
+    if (isCloudHydrated.current) {
+      saveCloudKey('orders', orders);
     }
   }, [orders]);
 
@@ -285,14 +379,22 @@ export default function App() {
   };
 
   const handlePlaceOrder = (order: OrderRecord) => {
-    setOrders((prev) => [order, ...prev]);
+    setOrders((prev) => {
+      const next = [order, ...prev];
+      saveCloudKey('orders', next);
+      return next;
+    });
     setCartItems([]);
   };
 
   const handleUpdateOrder = (orderNumber: string, patch: Partial<OrderRecord>) => {
-    setOrders((prev) =>
-      prev.map((ord) => (ord.orderNumber === orderNumber ? { ...ord, ...patch } : ord))
-    );
+    setOrders((prev) => {
+      const next = prev.map((ord) =>
+        ord.orderNumber === orderNumber ? { ...ord, ...patch } : ord
+      );
+      saveCloudKey('orders', next);
+      return next;
+    });
   };
 
   const handleOpenProductDetails = (product: Product, color: ProductColor) => {
@@ -349,6 +451,10 @@ export default function App() {
     setPaymentMethods(DEFAULT_PAYMENT_METHODS);
     setDeliverySettings(DEFAULT_DELIVERY_SETTINGS);
     setActiveCategory('All');
+    saveCloudKey('categories', DEFAULT_CATEGORIES);
+    saveCloudKey('products', DEFAULT_PRODUCTS);
+    saveCloudKey('payment_methods', DEFAULT_PAYMENT_METHODS);
+    saveCloudKey('delivery_settings', DEFAULT_DELIVERY_SETTINGS);
   };
 
   const activeCategoryObj = categories.find((c) => c.name === effectiveCategory);
@@ -384,10 +490,22 @@ export default function App() {
             paymentMethods={paymentMethods}
             deliverySettings={deliverySettings}
             orders={orders}
-            onSaveCategories={setCategories}
-            onSaveProducts={setProducts}
-            onSavePaymentMethods={setPaymentMethods}
-            onSaveDeliverySettings={setDeliverySettings}
+            onSaveCategories={(next) => {
+              setCategories(next);
+              saveCloudKey('categories', next);
+            }}
+            onSaveProducts={(next) => {
+              setProducts(next);
+              saveCloudKey('products', next);
+            }}
+            onSavePaymentMethods={(next) => {
+              setPaymentMethods(next);
+              saveCloudKey('payment_methods', next);
+            }}
+            onSaveDeliverySettings={(next) => {
+              setDeliverySettings(next);
+              saveCloudKey('delivery_settings', next);
+            }}
             onUpdateOrder={handleUpdateOrder}
             onResetDefaults={handleResetDefaults}
             onBackToShop={() => {
@@ -564,7 +682,7 @@ export default function App() {
                   </h3>
                   <p className="mt-1 text-sm text-[#665E5A]">
                     {lang === 'bn'
-                      ? 'অন্য নাম বা ক্যাটাগরি দিয়ে আবার চেষ্টা করুন।'
+                      ? 'অন্য নাম বা ক্যাটাগরি দিয়ে আবার চেষ্টা করুন।'
                       : 'Try clearing your search or switching back to all categories.'}
                   </p>
                   <button
