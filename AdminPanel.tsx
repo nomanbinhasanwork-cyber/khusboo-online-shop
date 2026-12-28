@@ -271,7 +271,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [pPrice, setPPrice] = useState('1250');
   const [pComparePrice, setPComparePrice] = useState('1500');
   const [pSizesText, setPSizesText] = useState('S, M, L, XL');
- const [pVisualType, setPVisualType] = useState<ProductVisualType>('overshirt');
+  const [pVisualType, setPVisualType] = useState<ProductVisualType>('overshirt');
   const [pColors, setPColors] = useState<ProductColor[]>([
     { name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4', imageUrl: '' },
   ]);
@@ -412,7 +412,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setPImageUrl('');
     setPPrice('1450');
     setPComparePrice('1750');
-   setPSizesText('S, M, L, XL');
+    setPSizesText('S, M, L, XL');
     setPVisualType('overshirt');
     setPColors([{ name: 'Warm Sand', nameBn: 'ওয়ার্ম স্যান্ড', hex: '#D8C7B4', imageUrl: '' }]);
     setProductFormError('');
@@ -449,15 +449,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxDim = 720;
+        const maxDim = 600;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
         if (ctx) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          setPImageUrl(canvas.toDataURL('image/jpeg', 0.82));
+          setPImageUrl(canvas.toDataURL('image/jpeg', 0.72));
         }
       };
       if (typeof reader.result === 'string') {
@@ -467,7 +469,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     reader.readAsDataURL(file);
   };
 
- const handleAddColorRow = () => {
+  const handleAddColorRow = () => {
     setPColors((prev) => [
       ...prev,
       { name: 'New Color', nameBn: 'নতুন রঙ', hex: '#189AB4', imageUrl: '' },
@@ -484,16 +486,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxDim = 720;
+        const maxDim = 600;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
         if (ctx) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           handleUpdateColorRow(index, {
-            imageUrl: canvas.toDataURL('image/jpeg', 0.82),
+            imageUrl: canvas.toDataURL('image/jpeg', 0.72),
           });
         }
       };
@@ -542,7 +546,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       .map((s) => s.trim())
       .filter(Boolean);
 
-  const cleanedColors: ProductColor[] = pColors.map((c) => ({
+    const cleanedColors: ProductColor[] = pColors.map((c) => ({
       name: c.name.trim(),
       nameBn: c.nameBn.trim() || c.name.trim(),
       hex: c.hex || '#D8C7B4',
@@ -2190,7 +2194,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="w-full h-9 px-2.5 text-xs border border-[#E2D9D2] rounded-md tabular-nums"
                         />
                       </div>
-                 <div className="sm:col-span-1 flex justify-end">
+                      <div className="sm:col-span-1 flex justify-end">
                         <button
                           type="button"
                           onClick={() => handleRemoveColorRow(idx)}
@@ -2231,7 +2235,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         )}
                       </div>
                     </div>
-                  ))}   
+                  ))}
                 </div>
               </div>
 
