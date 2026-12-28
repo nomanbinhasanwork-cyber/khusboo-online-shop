@@ -203,7 +203,7 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[#736963] mb-2">
               {lang === 'bn' ? 'পণ্যের বিবরণ' : 'Description'}
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[#4F4743]">
+           <p className="text-sm sm:text-[15px] leading-relaxed text-[#4F4743] whitespace-pre-line">
               {lang === 'bn' ? product.descriptionBn || product.description : product.description}
             </p>
           </div>
